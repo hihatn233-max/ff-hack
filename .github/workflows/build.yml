@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,12 +18,10 @@ jobs:
       - name: Install Roothide Theos
         run: |
           brew install ldid xz
-          # Dùng Theos fork của Roothide thay vì Theos gốc
           git clone --recursive https://github.com/roothide/theos.git $HOME/theos
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
           mkdir -p $HOME/theos/sdks
           
-          # Tải SDK
           git clone --depth 1 https://github.com/theos/sdks.git $HOME/sdks-tmp
           mv $HOME/sdks-tmp/iPhoneOS16.5.sdk $HOME/theos/sdks/
           rm -rf $HOME/sdks-tmp
