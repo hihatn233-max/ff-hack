@@ -19,8 +19,11 @@ jobs:
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
           mkdir -p $HOME/theos/sdks
-          curl -L -o /tmp/sdk.tar.xz https://github.com/theos/sdks/releases/download/master/iPhoneOS16.5.sdk.tar.xz
-          tar -xf /tmp/sdk.tar.xz -C $HOME/theos/sdks
+          
+          # Tải SDK bằng git clone thay vì curl để tránh lỗi 404 archive
+          git clone --depth 1 https://github.com/theos/sdks.git $HOME/sdks-tmp
+          mv $HOME/sdks-tmp/iPhoneOS16.5.sdk $HOME/theos/sdks/
+          rm -rf $HOME/sdks-tmp
 
       - name: Build roothide deb
         run: |
