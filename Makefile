@@ -6,8 +6,8 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = FFHack
 FFHack_FILES = Tweak.xm ff_game.cpp FFOverlay.mm
-FFHack_CFLAGS = -fobjc-arc -std=c++17 -O2
-FFHack_CCFLAGS = -std=c++17 -O2
+FFHack_CFLAGS = -fobjc-arc -std=c++17 -O2 -Wno-deprecated-declarations -Wno-error=deprecated-declarations
+FFHack_CCFLAGS = -std=c++17 -O2 -Wno-deprecated-declarations
 FFHack_FRAMEWORKS = UIKit QuartzCore Foundation
 FFHack_LDFLAGS = -undefined dynamic_lookup
 
