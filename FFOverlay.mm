@@ -212,13 +212,25 @@ static UIColor* colorFor(const ff::Entity& e) {
 }
 @end
 
+// Fix UIWindowScene cho iOS 13+ (Xcode 26 SDK)
 extern "C" void ff_ui_install(void) {
     dispatch_async(dispatch_get_main_queue(), ^{
         UIWindow* win = nil;
-        for (UIWindow* w in UIApplication.sharedApplication.windows) {
-            if (w.isKeyWindow) { win = w; break; }
+        if (@available(iOS 13.0, *)) {
+            for (UIScene* scene in UIApplication.sharedApplication.connectedScenes) {
+                if ([scene isKindOfClass:[UIWindowScene class]]) {
+                    for (UIWindow* w in ((UIWindowScene*)scene).windows) {
+                        if (w.isKeyWindow) { win = w; break; }
+                    }
+                }
+            }
         }
-        if (!win) win = UIApplication.sharedApplication.windows.firstObject;
+        if (!win) {
+            for (UIWindow* w in UIApplication.sharedApplication.windows) {
+                if (w.isKeyWindow) { win = w; break; }
+            }
+            if (!win) win = UIApplication.sharedApplication.windows.firstObject;
+        }
         if (!win) return;
 
         FFDrawView* dv = [[FFDrawView alloc] initWithFrame:win.bounds];
