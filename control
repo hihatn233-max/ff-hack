@@ -1,0 +1,9 @@
+Package: com.tienanh.ffhack
+Name: FF Hack
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: FF ESP + Aim
+Maintainer: tienanhfx
+Author: tienanhfx
+Section: Tweaks
+Depends: ellekit
